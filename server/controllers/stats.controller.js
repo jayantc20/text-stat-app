@@ -4,11 +4,8 @@ const logger = require('../config/logger');
 const analyzeFile = async (req, res, next) => {
     // Check if a file was even attached by Multer before proceeding
     if (!req.file) {
-        // Log the specific client error
-        logger.warn('analyzeFile controller error: No file was present on the request.', { ip: req.ip });
-        const err = new Error('No file uploaded.');
-        err.status = 400;
-        return next(err);
+        logger.warn('No file was present on the request.', { ip: req.ip });
+        return res.status(400).json({ message: 'No file uploaded.' });
     }
 
     try {

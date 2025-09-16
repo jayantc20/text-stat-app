@@ -15,8 +15,8 @@ export const FileUploadForm = ({ onSubmit, isLoading, progress }) => {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input type="file" accept=".txt" onChange={handleFileChange} disabled={isLoading} />
+        <form onSubmit={handleSubmit} data-testid="upload-form">
+            <input type="file" accept=".txt" onChange={handleFileChange} disabled={isLoading} aria-label="Choose file" />
             <button type="submit" disabled={!selectedFile || isLoading}>
                 {isLoading ? `Uploading... ${progress}%` : 'Analyze File'}
             </button>

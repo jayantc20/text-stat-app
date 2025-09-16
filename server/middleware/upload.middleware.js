@@ -9,11 +9,10 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({
-    storage: storage,
-    limits: { fileSize: 1024 * 1024 * 1000 }, // 1 GB limit
+    storage,
+    limits: { fileSize: 1024 * 1024 * 1000 }, // 1GB
     fileFilter: (req, file, cb) => {
         if (file.mimetype !== 'text/plain') {
-            // Log a warning when a file is rejected
             logger.warn('File rejected: Incorrect MIME type', {
                 mimetype: file.mimetype,
                 originalname: file.originalname,
@@ -25,4 +24,14 @@ const upload = multer({
     }
 }).single('file');
 
-module.exports = upload;
+const uploadMiddleware = (req, res, next) => {
+    upload(req, res, (err) => {
+        if (err) {
+            logger.error(err.message, { ip: req.ip, stack: err.stack });
+            return res.status(400).json({ message: err.message });
+        }
+        next();
+    });
+};
+
+module.exports = uploadMiddleware;
