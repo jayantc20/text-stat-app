@@ -81,7 +81,7 @@ text-stats-app/
 1. **Clone the repository:**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/jayantc20/text-app-stat
    cd text-stats-app
    ```
 
